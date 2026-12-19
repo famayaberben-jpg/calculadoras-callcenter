@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incentivos en vacaciones (art. 52)</title>
+<meta name="theme-color" content="#c4161c">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<a class="back" href="../">← Todas las calculadoras</a>
+<h1>Regularización de incentivos en vacaciones (art. 52 del Convenio)</h1>
+<p class="sub">Media de incentivos durante las vacaciones anuales, a regularizar en la nómina de enero.</p>
+
+<section class="card">
+<h2>1. Pluses cobrados en el año</h2>
+<div class="row"><label for="f1">Festivos (€)</label><input id="f1" inputmode="decimal" placeholder="0,00"></div>
+<div class="row"><label for="f2">Festivos especiales (€)</label><input id="f2" inputmode="decimal" placeholder="0,00"></div>
+<div class="row"><label for="f3">Domingos (€)</label><input id="f3" inputmode="decimal" placeholder="0,00"></div>
+<div class="row"><label for="f4">Plus de nocturnidad (€)</label><input id="f4" inputmode="decimal" placeholder="0,00"></div>
+<div class="row"><label for="f5">Plus de idiomas (€)</label><input id="f5" inputmode="decimal" placeholder="0,00"></div>
+</section>
+
+<section class="card">
+<h2>2. Incentivos</h2>
+<div class="row"><label for="f6">Ventas, incentivos y comisiones (€)</label><input id="f6" inputmode="decimal" placeholder="0,00"></div>
+</section>
+
+<section class="card">
+<h2>3. Parámetros</h2>
+<div class="row"><label for="meses">Meses trabajados en el año</label><input id="meses" inputmode="numeric" value="12"></div>
+<div class="row"><label for="dias">Días de vacaciones</label><input id="dias" inputmode="decimal" value="32"></div>
+<div class="row"><label for="div">Divisor</label><input id="div" inputmode="decimal" value="330"></div>
+<label class="chk"><input type="checkbox" id="prorr" checked> Prorratear los días de vacaciones por meses trabajados</label>
+<p class="small">El cálculo va en proporción a los meses del año trabajados. Si tu empresa aplica otro criterio, desmarca la casilla y ajusta los días.</p>
+</section>
+
+<section class="res" aria-live="polite">
+<div class="lbl">A abonar en la nómina de enero</div>
+<div class="big" id="out">0,00 €</div>
+<table class="steps">
+<tr><td>1. Suma de pluses</td><td id="s1">0,00 €</td></tr>
+<tr><td>2. + Incentivos y comisiones = total</td><td id="s2">0,00 €</td></tr>
+<tr><td>3. × días de vacaciones</td><td id="s3">32</td></tr>
+<tr><td>4. ÷ divisor</td><td id="s4">330</td></tr>
+</table>
+</section>
+<div class="btns"><button id="copy" type="button">Copiar resultado</button><button id="reset" type="button">Borrar</button></div>
+<p class="small">Herramienta orientativa basada en el cartel «CGT Informa». Verifica el criterio con el texto vigente del convenio y con tu nómina.</p>
+</main>
+<script src="calc.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}</script>
+</body>
+</html>
