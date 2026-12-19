@@ -25,7 +25,7 @@
 
   function pintar() {
     var r = CalculoIT.calcularIT(leer());
-    $('baseTexto').textContent = r.baseTexto ? 'Base de cotización a usar: ' + r.baseTexto : '';
+    $('baseTexto').textContent = r.baseTexto ? (/^Cotización de/.test(r.baseTexto) ? r.baseTexto : 'Base de cotización a usar: ' + r.baseTexto) : '';
     $('nDias').textContent = r.diasBaja;
     $('total').textContent = eur.format(r.total);
     $('total2').textContent = eur.format(r.total);
