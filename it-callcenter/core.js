@@ -39,6 +39,11 @@
   function textoBase(baja, ingreso, jornada) {
     if (!baja) return '';
     var k = desplazamientoBase(baja, ingreso, jornada);
+    if (k === 0 && jornada !== 'Parcial') {
+      // Art. 171.3 LGSS: ingreso en el mismo mes de la baja
+      var n = Math.round((baja.t - ingreso.t) / 86400000);
+      return 'Cotización de los ' + n + ' días desde el alta en la empresa hasta el día anterior a la baja (art. 171.3 LGSS)';
+    }
     var idx = (baja.y * 12 + (baja.m - 1)) - k;
     var y = Math.floor(idx / 12), m = idx % 12;
     return (jornada === 'Parcial' ? 'Hasta 3 meses, el último: ' : 'Mes de ') + MESES[m] + ' de ' + y;
@@ -99,6 +104,7 @@
     var aviso;
     if (nDias === 0) aviso = 'Revisa las fechas';
     else if (baja.t < Date.UTC(2026, 11, 1)) aviso = 'Baja anterior al 1/12/2026: la hoja no sirve';
+    else if (!baseCot || !diasCot) aviso = 'Indica la base de cotización y sus días';
     else if (nDias > 365) aviso = 'Más de 365 días: revisar prórroga';
     else aviso = 'Sin avisos';
 

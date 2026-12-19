@@ -17,7 +17,7 @@ a.card p{margin:0;color:var(--mut);font-size:.9rem}
 .row input:focus{outline:2px solid var(--ac);outline-offset:1px}
 .chk{display:flex;gap:8px;align-items:center;font-size:.9rem;margin-top:4px}
 .small{font-size:.8rem;color:var(--mut);margin:6px 0 0}
-.res{background:var(--ac);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.res{background:#c4161c;color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
 .res .big{font-size:2rem;font-weight:700;line-height:1.1}
 .res .lbl{opacity:.9;font-size:.9rem}
 .steps{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:12px;color:#fff}
@@ -44,3 +44,6 @@ table.det td:first-child,table.det th:first-child{text-align:left}
 ul.reglas{margin:8px 0 0;padding-left:18px;font-size:.85rem}
 ul.reglas li{margin-bottom:6px}
 ul.reglas em{color:var(--mut)}
+
+.row.stack{flex-direction:column;align-items:stretch;gap:6px}
+.row.stack select{width:100%}

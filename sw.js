@@ -1,4 +1,4 @@
-const CACHE = 'calculadoras-cc-v2';
+const CACHE = 'calculadoras-cc-v3';
 const FILES = [
   './', './index.html', './assets/style.css', './manifest.webmanifest',
   './vacaciones-art52/', './vacaciones-art52/index.html', './vacaciones-art52/calc.js',
@@ -11,7 +11,16 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim()));
 });
+// Red primero (siempre la versión más reciente) y caché como respaldo sin conexión
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(
+    fetch(e.request).then(resp => {
+      if (resp && resp.ok) {
+        const copia = resp.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copia));
+      }
+      return resp;
+    }).catch(() => caches.match(e.request))
+  );
 });
