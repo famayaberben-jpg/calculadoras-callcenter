@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de IT · Contact Center</title>
+<meta name="theme-color" content="#c4161c">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<a class="back" href="../">← Todas las calculadoras</a>
+<h1>Calculadora de IT · Contact Center</h1>
+<p class="sub">Según RDL 31/2026 y art. 70 del Convenio. Importes brutos, sin descontar IRPF ni cotización. Se precarga un ejemplo.</p>
+
+<section class="card">
+<h2>Datos de la baja</h2>
+<div class="row"><label for="fechaBaja">Fecha de baja</label><input type="date" id="fechaBaja" value="2026-12-16"></div>
+<div class="row"><label for="fechaAlta">Fecha de alta médica <span class="hint">último día de IT</span></label><input type="date" id="fechaAlta" value="2027-01-14"></div>
+<div class="row"><label for="contingencia">Contingencia</label>
+<select id="contingencia"><option>Enfermedad común</option><option>Accidente no laboral</option><option>Accidente de trabajo</option><option>Enfermedad profesional</option><option>Menopausia o violencia de género</option></select></div>
+<div class="row"><label for="jornada">Jornada</label><select id="jornada"><option>Completa</option><option>Parcial</option></select></div>
+<div class="row"><label for="hospitalizacion">Hospitalización</label><select id="hospitalizacion"><option>No</option><option>Sí</option></select></div>
+<div class="row"><label for="diasConsumidos">Días al 70 % ya consumidos este año <span class="hint">Tope de 9 al año (art. 70.3.a)</span></label><input id="diasConsumidos" inputmode="numeric" value="0"></div>
+<div class="row"><label for="fechaIngreso">Fecha de ingreso en la empresa</label><input type="date" id="fechaIngreso" value="2022-03-01"></div>
+</section>
+
+<section class="card">
+<h2>Cotización y salario</h2>
+<p class="small" id="baseTexto" style="margin:0 0 10px"></p>
+<div class="row"><label for="baseCotizacion">Base de cotización de referencia (€) <span class="hint">La del mes indicado arriba. Sin horas extra. Parcial: suma de los meses.</span></label><input id="baseCotizacion" inputmode="decimal" value="1500"></div>
+<div class="row"><label for="diasCotizacion">Días de esa cotización <span class="hint">30 si retribución mensual y mes completo. Parcial: días naturales.</span></label><input id="diasCotizacion" inputmode="numeric" value="30"></div>
+<div class="row"><label for="horasExtra">Horas extra del periodo anual (€, solo AT/EP) <span class="hint">Se dividen entre 365</span></label><input id="horasExtra" inputmode="decimal" value="0"></div>
+<div class="row"><label for="salarioConvenio">Salario Convenio mensual (€) <span class="hint">Con pagas extra prorrateadas, festivos, domingos, nocturnidad e idiomas (art. 70.4)</span></label><input id="salarioConvenio" inputmode="decimal" value="1450"></div>
+</section>
+
+<section class="res" aria-live="polite">
+<div class="lbl">Total bruto de la baja (<span id="nDias">0</span> días)</div>
+<div class="big" id="total">0,00 €</div>
+<div class="aviso" id="aviso"></div>
+</section>
+
+<section class="card">
+<h2>Desglose</h2>
+<div class="kv"><span>Base reguladora diaria</span><span id="baseReg"></span></div>
+<div class="kv"><span>Salario Convenio diario (mensual / 30)</span><span id="salDia"></span></div>
+<div class="kv"><span>Salario del día de la baja (empresa)</span><span id="sal"></span></div>
+<div class="kv"><span>Subsidio a cargo de la empresa (días 4 a 15 en comunes)</span><span id="subEmp"></span></div>
+<div class="kv"><span>Subsidio a cargo de la gestora / mutua</span><span id="subGes"></span></div>
+<div class="kv"><span>Complemento de convenio</span><span id="comp"></span></div>
+<div class="kv tot"><span>Total bruto de la baja</span><span id="total2"></span></div>
+<div class="kv"><span>Diferencia frente al 100 % del salario Convenio</span><span id="dif"></span></div>
+</section>
+
+<details class="card"><summary>Detalle día a día</summary>
+<div class="tw"><table class="det"><thead><tr><th>Día</th><th>Fecha</th><th>% subs.</th><th>Paga</th><th>Salario</th><th>Subsidio</th><th>% conv.</th><th>Compl.</th><th>Total</th></tr></thead><tbody id="detalle"></tbody></table></div>
+</details>
+
+<details class="card"><summary>Reglas aplicadas y límites</summary>
+<ul class="reglas">
+<li>Base: mes anterior al previo a la baja (procesos desde 1/12/2026). Si el ingreso fue el mes anterior o el mismo mes, se usa ese mes. <em>Art. 171 LGSS, red. RDL 31/2026. Fuentes secundarias.</em></li>
+<li>Parcial y fijos discontinuos: hasta 3 meses anteriores al mes previo. <em>Art. 248.1.c LGSS. Fuentes secundarias.</em></li>
+<li>Comunes: sin subsidio los días 1 a 3; empresa los días 4 a 15. <em>Art. 173.1 LGSS. BOE, texto vigente.</em></li>
+<li>El día de la baja lo paga íntegro la empresa en AT/EP y situaciones especiales. <em>Art. 173.1 LGSS.</em></li>
+<li>Subsidio 60 % hasta el día 20 y 75 % desde el 21; AT/EP 75 %. <em>Normativa reglamentaria de IT; 60/75 citado en fuente secundaria, sin releer en BOE.</em></li>
+<li>Complemento: AT 100 %; enfermedad 70 % / 75 % / 100 %; hospitalización 100 %. <em>Art. 70 Convenio Contact Center (BOE 09/06/2023).</em></li>
+<li><strong>Criterio de la hoja:</strong> accidente no laboral y situaciones especiales se complementan como enfermedad, y la enfermedad profesional como accidente de trabajo. El art. 70 no los menciona: revisar.</li>
+<li>No calcula: recaídas, pluriempleo, topes de cotización, donación de órganos, huelga. Detalla hasta 545 días.</li>
+<li>Vigencia inscrita del convenio hasta 31/12/2026 (REGCON, consultado 16/12/2026); pronunciamientos posteriores sin revisar.</li>
+</ul>
+</details>
+<p class="small">Herramienta orientativa. Contrasta el resultado con la nómina y con el texto vigente del convenio.</p>
+</main>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}</script>
+</body>
+</html>

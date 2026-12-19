@@ -26,3 +26,21 @@ a.card p{margin:0;color:var(--mut);font-size:.9rem}
 .btns{display:flex;gap:8px}
 .btns button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+select,input[type=date]{width:150px;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+.row select{width:150px}
+.row .hint{display:block;color:var(--mut);font-size:.75rem}
+.aviso{margin:10px 0 0;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.18);font-size:.85rem}
+.res .big.neg{font-size:1.1rem}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--bd);font-size:.92rem}
+.kv:first-of-type{border-top:0}
+.kv span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.kv.tot{font-weight:700}
+details.card summary{cursor:pointer;font-weight:600}
+.tw{overflow-x:auto;margin-top:10px}
+table.det{border-collapse:collapse;font-size:.78rem;width:100%;white-space:nowrap}
+table.det th,table.det td{padding:4px 6px;border-bottom:1px solid var(--bd);text-align:right}
+table.det th{position:sticky;top:0;background:var(--card)}
+table.det td:first-child,table.det th:first-child{text-align:left}
+ul.reglas{margin:8px 0 0;padding-left:18px;font-size:.85rem}
+ul.reglas li{margin-bottom:6px}
+ul.reglas em{color:var(--mut)}
